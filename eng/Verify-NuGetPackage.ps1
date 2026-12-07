@@ -64,10 +64,10 @@ try {
         $manifestReader = [IO.StreamReader]::new($manifestEntry.Open())
         try { $manifest = $manifestReader.ReadToEnd() | ConvertFrom-Json } finally { $manifestReader.Dispose() }
         foreach ($pair in @(
-            @{ Name = 'abiVersion'; Value = 1 }, @{ Name = 'sdkVersion'; Value = '4.13.0' },
+            @{ Name = 'abiVersion'; Value = 1 }, @{ Name = 'sdkVersion'; Value = '4.14.0' },
             @{ Name = 'bridgeVersion'; Value = '0.1.0' }, @{ Name = 'rustVersion'; Value = '1.94.0' },
             @{ Name = 'rid'; Value = $contract.Rid }, @{ Name = 'target'; Value = $contract.Target },
-            @{ Name = 'sourceCommit'; Value = '324d3c09fc94ab91464ec340eb81e4b167deb6f5' },
+            @{ Name = 'sourceCommit'; Value = '5e54be8a16f3f346eb542e4feca587bfb962ebd1' },
             @{ Name = 'lockSha256'; Value = $expectedLockHash }, @{ Name = 'bridgeSourceSha256'; Value = $expectedSourceHash }
         )) {
             if ($manifest.($pair.Name) -cne $pair.Value) { throw "Manifest '$manifestPath' has invalid $($pair.Name)." }

@@ -20,7 +20,7 @@ if (result.PolicyErrors.Count != 0)
     throw new InvalidOperationException($"Expected no policy diagnostics, received {result.PolicyErrors.Count}.");
 }
 var version = engine.GetVersion();
-if (version.AbiVersion != 1 || version.BridgeVersion != "0.1.0" || version.LanguageVersion != "4.5" || version.RustVersion != "1.94.0")
+if (version.AbiVersion != 1 || version.BridgeVersion != "0.1.0" || version.LanguageVersion != "4.6" || version.RustVersion != "1.94.0")
 {
     throw new InvalidOperationException("Loaded native identity does not match CedarSharp's pinned baseline.");
 }
@@ -37,8 +37,8 @@ if (!string.IsNullOrEmpty(expectedTarget))
         throw new InvalidOperationException($"Native asset {version.NativePath} was not loaded from the deployment directory {baseDirectory}.");
     }
 }
-if (version.SdkVersion != "4.13.0")
+if (version.SdkVersion != "4.14.0")
 {
-    throw new InvalidOperationException($"Expected Cedar 4.13.0, received {version.SdkVersion}.");
+    throw new InvalidOperationException($"Expected Cedar 4.14.0, received {version.SdkVersion}.");
 }
 Console.WriteLine($"CedarSharp packaged consumer passed: {result.Decision}; Cedar {version.SdkVersion}.");

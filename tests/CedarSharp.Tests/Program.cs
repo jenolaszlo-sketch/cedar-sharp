@@ -31,7 +31,7 @@ if (args.Contains("--expect-load-ok"))
 }
 Add("loaded identity", () => {
     var v = engine.GetVersion();
-    Assert(v.AbiVersion == 1 && v.SdkVersion == "4.13.0" && v.BridgeVersion == "0.1.0");
+    Assert(v.AbiVersion == 1 && v.SdkVersion == "4.14.0" && v.BridgeVersion == "0.1.0");
     Assert(v.Features.Count == 3 && v.Sha256.Length == 64 && File.Exists(v.NativePath));
     Console.WriteLine($"Native: {v.SdkVersion}; language {v.LanguageVersion}; {v.Target}; SHA256 {v.Sha256}");
 });
@@ -235,7 +235,7 @@ Add("validation ensure and version formatting", () => {
     ok.EnsureValid();
     var bad = engine.ValidatePolicies(CedarPolicySet.FromText("permit(principal, action, resource) when { principal.unknown };"), schema);
     Throws<CedarValidationException>(() => bad.EnsureValid());
-    Assert(engine.GetVersion().ToString().Contains("Cedar 4.13.0"));
+    Assert(engine.GetVersion().ToString().Contains("Cedar 4.14.0"));
 });
 Add("batch snapshots IReadOnlyList inputs", () => {
     var permit = Request("permit(principal, action, resource);");

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1-g3align.1 — unpublished candidate (POLICY-STORE-G3-ALIGN-01)
+
+- Pin Cedar Policy to exactly 4.14.0 (upstream tag v4.14.0,
+  `5e54be8a16f3f346eb542e4feca587bfb962ebd1`), Cedar language 4.6. Rust
+  toolchain 1.94.0, ABI 1 and feature set (`datetime`, `decimal`, `ipaddr`)
+  unchanged. This is the configuration experimentally qualified under
+  POLICY-STORE-G3-01-R1; the version is a local, unpublished candidate and is
+  not an approved public release version.
+
 ## 1.0.0 — published 2026-09-30
 
 - Freeze the public result, exception, and nullable API contract against the

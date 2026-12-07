@@ -20,10 +20,10 @@ internal enum CedarOperation : uint
 internal sealed unsafe class NativeBridge
 {
     internal const uint ExpectedAbi = 1;
-    internal const string ExpectedSdk = "4.13.0";
+    internal const string ExpectedSdk = "4.14.0";
     internal const string ExpectedBridge = "0.1.0";
     internal const string ExpectedRust = "1.94.0";
-    internal const string ExpectedLanguage = "4.5";
+    internal const string ExpectedLanguage = "4.6";
     internal static readonly string[] ExpectedFeatures = ["datetime", "decimal", "ipaddr"];
 
     private static readonly object Sync = new();

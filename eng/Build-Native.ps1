@@ -45,9 +45,9 @@ if ($null -eq $cedarPackage) { throw 'Cargo metadata does not include cedar-poli
 $cedarVcsFile = Join-Path (Split-Path -Parent $cedarPackage.manifest_path) '.cargo_vcs_info.json'
 if (-not (Test-Path -LiteralPath $cedarVcsFile -PathType Leaf)) { throw 'Published Cedar source lacks VCS metadata.' }
 $cedarVcs = Get-Content -Raw -LiteralPath $cedarVcsFile | ConvertFrom-Json
-if ($cedarVcs.git.sha1 -cne '324d3c09fc94ab91464ec340eb81e4b167deb6f5') { throw 'Published Cedar source commit differs from pinned baseline.' }
+if ($cedarVcs.git.sha1 -cne '5e54be8a16f3f346eb542e4feca587bfb962ebd1') { throw 'Published Cedar source commit differs from pinned baseline.' }
 $lockText = Get-Content -Raw -LiteralPath (Join-Path $root 'native/Cargo.lock')
-$cedarLockEntry = '(?m)^\[\[package\]\]\r?\nname = "cedar-policy"\r?\nversion = "4\.13\.0"\r?\nsource = "registry\+https://github\.com/rust-lang/crates\.io-index"\r?\nchecksum = "5e4f5e46c425491b7133eecb3030d82d27301b84bfa08533c59a6902cca7eb80"'
+$cedarLockEntry = '(?m)^\[\[package\]\]\r?\nname = "cedar-policy"\r?\nversion = "4\.14\.0"\r?\nsource = "registry\+https://github\.com/rust-lang/crates\.io-index"\r?\nchecksum = "4a3951fe28ea48b72e618fc7104b5953389b496f06813da3d9038c0da6735982"'
 if ($lockText -notmatch $cedarLockEntry) { throw 'Cargo.lock Cedar crate checksum differs from pinned baseline.' }
 $cedarNode = @($metadata.resolve.nodes | Where-Object { $_.id -eq $cedarPackage.id }) | Select-Object -First 1
 if ($null -eq $cedarNode) { throw 'Cargo metadata has no resolved cedar-policy feature node.' }
@@ -136,10 +136,10 @@ $sourceRecords = foreach ($file in $sourceFiles) {
 $sourceBytes = [Text.UTF8Encoding]::new($false).GetBytes(($sourceRecords -join ''))
 $sourceHasher = [Security.Cryptography.SHA256]::Create()
 try { $sourceHash = [Convert]::ToHexString($sourceHasher.ComputeHash($sourceBytes)).ToLowerInvariant() } finally { $sourceHasher.Dispose() }
-$sourceCommit = '324d3c09fc94ab91464ec340eb81e4b167deb6f5'
+$sourceCommit = '5e54be8a16f3f346eb542e4feca587bfb962ebd1'
 $nativeManifest = [ordered]@{
     abiVersion = 1
-    sdkVersion = '4.13.0'
+    sdkVersion = '4.14.0'
     bridgeVersion = '0.1.0'
     rustVersion = '1.94.0'
     target = $contract.Target

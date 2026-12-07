@@ -239,8 +239,8 @@ mod tests {
         let (status, version) = unsafe { call(0, b"{}") };
         assert_eq!(status, 0);
         assert_eq!(version["abiVersion"], 1);
-        assert_eq!(version["sdkVersion"], "4.13.0");
-        assert_eq!(version["languageVersion"], "4.5");
+        assert_eq!(version["sdkVersion"], "4.14.0");
+        assert_eq!(version["languageVersion"], "4.6");
         assert_eq!(version["rustVersion"], "1.94.0");
     }
 

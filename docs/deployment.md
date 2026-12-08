@@ -6,9 +6,9 @@ CedarSharp is a managed wrapper around an in-process native Cedar bridge. The Nu
 | --- | --- | --- |
 | Windows Server 2025 x64 | `win-x64` | .NET 8, .NET 10 |
 | Ubuntu 24.04 x64 | `linux-x64` | .NET 8, .NET 10 |
-| macOS 15 ARM64 | `osx-arm64` | .NET 8, .NET 10 |
+| macOS 15 ARM64 | deferred — not packaged in 1.1.0-rc.1 |
 
-These exact runner environments are the 1.0 deployment baselines. Older OS or glibc versions, Linux musl, Windows ARM64, and macOS x64 are not qualified. The [verification record](verification.md) links the executed CI, package-consumer, and NativeAOT runs.
+These exact runner environments are the 1.1.0-rc.1 deployment baselines (macOS ARM64 qualification is owner-deferred; the package ships win-x64 and linux-x64 natives only). Older OS or glibc versions, Linux musl, Windows ARM64, and macOS x64 are not qualified. The [verification record](verification.md) links the executed CI, package-consumer, and NativeAOT runs.
 
 ## Publish an application
 

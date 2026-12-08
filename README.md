@@ -50,15 +50,20 @@ CedarSharp evaluates the policy and facts you provide. Your application owns aut
 
 ## Compatibility
 
-Version 1.0 is qualified by CI on these environments, with .NET 8 and .NET 10:
+Version 1.1.0-rc.1 is qualified by CI on these environments, with .NET 8 and .NET 10:
 
 | Environment | Native asset |
 | --- | --- |
 | Windows Server 2025 x64 | `win-x64` |
 | Ubuntu 24.04 x64 | `linux-x64` |
-| macOS 15 ARM64 | `osx-arm64` |
 
-The package includes the corresponding native assets. Older OS baselines and other architectures are not qualified. See [deployment](docs/deployment.md) for publishing and NativeAOT details, and the [verification record](docs/verification.md) for executed release evidence.
+The package includes the corresponding native assets. **macOS ARM64 is not
+supported in 1.1.0-rc.1** (qualification deliberately deferred; no `osx-arm64`
+native is shipped — macOS consumers should remain on 1.0.0 until a qualified
+osx-arm64 release is produced). Older OS baselines and other architectures are
+not qualified. See [deployment](docs/deployment.md) for publishing and
+NativeAOT details, and the [verification record](docs/verification.md) for the
+1.0.0 release evidence.
 
 ## Learn more
 

@@ -1,6 +1,24 @@
 # Changelog
 
-## 1.0.1-g3align.1 — unpublished candidate (POLICY-STORE-G3-ALIGN-01)
+## 1.1.0-rc.1 — release candidate (POLICY-STORE-PUB-01)
+
+- Native engine aligned to **cedar-policy 4.14.0** (upstream v4.14.0
+  `5e54be8a16f3f346eb542e4feca587bfb962ebd1`, Cedar language 4.6, Rust
+  toolchain 1.94.0, ABI 1, features `datetime`/`decimal`/`ipaddr` unchanged).
+  Transitive entity closure is computed with SCC, fixing the historical
+  Q-3/F-17 temporal deviations; upstream `Policy::Display` normalizes
+  redundant parentheses.
+- Managed public API surface is unchanged against the published 1.0.0 binary
+  baseline (machine-verified during pack).
+- **Platform scope: `win-x64` and `linux-x64` only.** macOS ARM64
+  qualification is deliberately deferred; the package no longer ships an
+  `osx-arm64` native asset (1.0.0 did). macOS consumers should stay on 1.0.0
+  for now; on unsupported RIDs native initialization fails explicitly and
+  never falls back to a different authorization implementation.
+- Full third-party license tree shipped per RID in `third-party/`.
+
+
+## 1.0.1-g3align.1 â€” unpublished candidate (POLICY-STORE-G3-ALIGN-01)
 
 - Pin Cedar Policy to exactly 4.14.0 (upstream tag v4.14.0,
   `5e54be8a16f3f346eb542e4feca587bfb962ebd1`), Cedar language 4.6. Rust
@@ -9,7 +27,7 @@
   POLICY-STORE-G3-01-R1; the version is a local, unpublished candidate and is
   not an approved public release version.
 
-## 1.0.0 — published 2026-09-30
+## 1.0.0 â€” published 2026-09-30
 
 - Freeze the public result, exception, and nullable API contract against the
   published `0.2.0-preview.1` binary baseline. The .NET SDK validates future
@@ -31,7 +49,7 @@ passed at `68ffdaf`; the package, symbols, and
 [GitHub release](https://github.com/jenolaszlo-sketch/cedar-sharp/releases/tag/v1.0.0)
 are available.
 
-## 0.2.0-preview.1 — published 2026-09-30
+## 0.2.0-preview.1 â€” published 2026-09-30
 
 - Reject malformed native responses instead of interpreting missing fields as a
   clean authorization or validation result.
@@ -51,7 +69,7 @@ are available.
 This is a preview API. Older OS baselines, the public API compatibility contract,
 and adversarial native-boundary testing remain open for stable graduation.
 
-## 0.1.0-preview.1 — published 2026-09-30
+## 0.1.0-preview.1 â€” published 2026-09-30
 
 Initial Cedar 4.13.0 wrapper with authorization, strict validation, parsing,
 structured diagnostics and verified native assets for Windows x64, Linux x64 and

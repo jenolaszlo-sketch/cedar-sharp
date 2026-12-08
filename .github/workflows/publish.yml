@@ -61,7 +61,7 @@ jobs:
           }
           $symbols = "artifacts/packages/CedarSharp.$version.snupkg"
           if (-not (Test-Path -LiteralPath $symbols)) { throw "Expected matching symbols package $symbols." }
-          ./eng/Verify-NuGetPackage.ps1 -PackagePath $package -ExpectedVersion $version
+          ./eng/Verify-NuGetPackage.ps1 -PackagePath $package -ExpectedVersion $version -ExpectedRids @('win-x64', 'linux-x64')
           "path=$package" >> $env:GITHUB_OUTPUT
       - name: NuGet login (OIDC to temporary API key)
         id: login

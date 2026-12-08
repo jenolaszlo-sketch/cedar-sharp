@@ -41,7 +41,10 @@
           Pack="true" PackagePath="third-party/" />
   </ItemGroup>
   <Target Name="RequireNativeAssetsForPack" BeforeTargets="GenerateNuspec" Condition="'$(CedarSharpEnablePack)' == 'true' And '$(CedarSharpLocalSmokePack)' != 'true'">
-    <Error Condition="!Exists('../../native/staging/win-x64/native/cedarsharp-native.json') Or !Exists('../../native/staging/linux-x64/native/cedarsharp-native.json') Or !Exists('../../native/staging/osx-arm64/native/cedarsharp-native.json')"
-           Text="All three native RID manifests must be staged before packing. Run the native CI and package verification gates." />
+    <!-- POLICY-STORE-PUB-01: the qualified release profile is win-x64 + linux-x64
+         (macOS ARM64 qualification is owner-deferred), so packing requires exactly
+         these two staged RID manifests. -->
+    <Error Condition="!Exists('../../native/staging/win-x64/native/cedarsharp-native.json') Or !Exists('../../native/staging/linux-x64/native/cedarsharp-native.json')"
+           Text="Both qualified native RID manifests (win-x64, linux-x64) must be staged before packing. Run the native CI and package verification gates." />
   </Target>
 </Project>

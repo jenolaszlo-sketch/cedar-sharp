@@ -3,7 +3,10 @@ param(
     [string] $PackagePath,
     [string] $RepositoryRoot = (Split-Path -Parent $PSScriptRoot),
     [ValidateSet('win-x64', 'linux-x64', 'osx-arm64')]
-    [string[]] $ExpectedRids = @('win-x64', 'linux-x64', 'osx-arm64'),
+    # POLICY-STORE-PUB-01: default to the qualified release profile (macOS ARM64
+    # is owner-deferred and never packaged); osx-arm64 remains selectable for
+    # future qualification work.
+    [string[]] $ExpectedRids = @('win-x64', 'linux-x64'),
     [string] $ExpectedVersion
 )
 $ErrorActionPreference = 'Stop'

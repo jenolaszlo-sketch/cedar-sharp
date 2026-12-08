@@ -6,7 +6,9 @@
     <IsAotCompatible>true</IsAotCompatible>
     <IsTrimmable>true</IsTrimmable>
     <PackageId>CedarSharp</PackageId>
-    <Version>1.0.1-g3align.1</Version>
+    <!-- RELEASE-QUAL-01: proposed release candidate (D-A307). The -g3align.1
+         research suffix is never published; RC label per owner-confirmed scheme. -->
+    <Version>1.1.0-rc.1</Version>
     <Title>CedarSharp</Title>
     <Description>Unofficial .NET wrapper around the Cedar policy engine, preserving authorization diagnostics and validation results. Trim- and NativeAOT-compatible.</Description>
     <PackageProjectUrl>https://github.com/jenolaszlo-sketch/cedar-sharp</PackageProjectUrl>
